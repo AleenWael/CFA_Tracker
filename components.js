@@ -1,7 +1,7 @@
 // Component (sub-topic) breakdown of every learning module, keyed by module id.
 // Each component is ticked off, with its quiz score, as it is studied.
-// FSA, Equities, Fixed Income and Derivatives follow Kaplan Schweser's module
-// split (Readings 27–79),
+// FSA, Equities, Fixed Income, Derivatives and Portfolio Construction follow
+// Kaplan Schweser's module split (Readings 27–79 and 87–92),
 // so each component has its own Kaplan module quiz; the other topics are
 // best-guess section lists until they are matched to Kaplan too.
 // Ticks and quiz scores are stored by position: when a list changes, the
@@ -20,13 +20,13 @@ window.CFA_COMPONENTS = {
   'qm-10': ['Regression model and assumptions','Estimating coefficients (OLS)','ANOVA, R² and standard error of estimate','Hypothesis tests on coefficients','Prediction intervals','Functional forms (log-lin, lin-log, log-log)'],
   'qm-11': ['Big data characteristics','Fintech and alternative data','Machine learning: supervised, unsupervised, deep learning','Overfitting and underfitting','Data processing, visualization and text analytics'],
 
-  // ---------- Portfolio Construction ----------
-  'pc-1': ['Major return measures','Historical returns of asset classes','Variance and covariance of returns','Risk aversion and utility','Capital allocation line and optimal portfolio','Efficient frontier and minimum-variance portfolios'],
-  'pc-2': ['Capital market theory and the CML','Systematic vs nonsystematic risk','Return-generating models and beta','CAPM and the security market line','Performance measures: Sharpe, Treynor, M², Jensen\'s alpha'],
-  'pc-3': ['Portfolio approach and diversification','Portfolio management process','Types of investors and their needs','Asset management industry','Pooled investment products'],
-  'pc-4': ['Investment policy statement (IPS)','Return and risk objectives (willingness vs ability)','Constraints: liquidity, horizon, tax, legal, unique','Asset classes and strategic asset allocation','ESG integration in portfolio construction'],
-  'pc-5': ['Belief perseverance biases','Information processing biases','Emotional biases','Behavioral finance and market anomalies'],
-  'pc-6': ['Risk management framework','Risk governance and risk tolerance','Risk budgeting','Financial vs non-financial risks','Measuring and modifying risk'],
+  // ---------- Portfolio Construction (Kaplan Readings 87–92) ----------
+  'pc-1': ['87.1 Historical Risk and Return','87.2 Risk Aversion','87.3 Portfolio Standard Deviation','87.4 The Efficient Frontier'],
+  'pc-2': ['88.1 Systematic Risk and Beta','88.2 The CAPM and the SML'],
+  'pc-3': ['89.1 Portfolio Management Process','89.2 Asset Management and Pooled Investments'],
+  'pc-4': ['90.1 Portfolio Planning and Construction'],
+  'pc-5': ['91.1 Cognitive Errors vs. Emotional Biases','91.2 Emotional Biases'],
+  'pc-6': ['92.1 Introduction to Risk Management'],
 
   // ---------- Financial Statement Analysis (Kaplan Readings 27–38) ----------
   'fsa-1': ['27.1 Financial Statement Roles'],

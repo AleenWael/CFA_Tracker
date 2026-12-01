@@ -835,7 +835,10 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
   //  v9: Fixed Income and Derivatives follow Kaplan's module split (reading
   //      names and components); default reading names are renamed, and
   //      component ticks reset like v7.
-  var PLAN_VERSION = 9;
+  //  v10: Portfolio Construction components follow Kaplan's module split;
+  //       component ticks reset like v7.
+  var PLAN_VERSION = 10;
+  var KAPLAN_RESET_V10 = {pc: 1};
   var V9_RENAME = {"fi-6": ["Bond Valuation: Prices and Yields", "Fixed-Income Bond Valuation: Prices and Yields"], "fi-9": ["Term Structure: Spot, Par, and Forward Curves", "The Term Structure of Interest Rates: Spot, Par, and Forward Curves"], "fi-13": ["Curve-Based and Empirical Risk Measures", "Curve-Based and Empirical Fixed-Income Risk Measures"], "fi-18": ["Asset-Backed Security (ABS) Features", "Asset-Backed Security (ABS) Instrument and Market Features"], "fi-19": ["Mortgage-Backed Security (MBS) Features", "Mortgage-Backed Security (MBS) Instrument and Market Features"], "de-1": ["Derivative Instrument and Market Features", "Derivative Instrument and Derivative Market Features"], "de-2": ["Forward Commitment and Contingent Claim Features", "Forward Commitment and Contingent Claim Features and Instruments"], "de-3": ["Derivative Benefits, Risks, Issuer and Investor Uses", "Derivative Benefits, Risks, and Issuer and Investor Uses"], "de-4": ["Arbitrage, Replication, and the Cost of Carry", "Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives"], "de-5": ["Pricing and Valuation of Forward Contracts", "Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities"], "de-7": ["Pricing and Valuation of Interest Rate and Other Swaps", "Pricing and Valuation of Interest Rates and Other Swaps"], "de-9": ["Option Replication Using Put–Call Parity", "Option Replication Using Put-Call Parity"]};
   var KAPLAN_RESET_V9 = {fi: 1, de: 1};
   var V8_TOPICS = {de: 1, pc: 1, cf: 1, ai: 1, ec: 1, et: 1};
@@ -848,6 +851,14 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
     function set(id, p){ Object.assign(items[id], p); patches[id] = Object.assign(patches[id] || {}, p); }
     Object.keys(items).forEach(function(id){
       var c = items[id];
+      if(from < 10 && KAPLAN_RESET_V10[c.topic]){
+        if(c.study) set(id, {parts: allParts(id)});
+        else if(c.parts && Object.keys(c.parts).length){
+          var off10 = {};
+          Object.keys(c.parts).forEach(function(k){ off10[k] = false; });
+          set(id, {parts: off10});
+        }
+      }
       if(from < 9){
         var ren = V9_RENAME[c.topic === 'rv' ? (c.ref || '') : id];
         if(ren && c.title === ren[0]) set(id, {title: ren[1]});
@@ -969,6 +980,7 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
         }
         var missing = seedMissing(items, settings);
         Object.keys(missing).forEach(function(id){ batch.set(col.doc(id), missing[id]); writes++; items[id] = missing[id]; });
+        var planBefore = settings.planv;
         var fixes = migrate(items, settings);
         Object.keys(fixes).forEach(function(id){
           if(fixes[id] === null) batch.delete(col.doc(id));
@@ -976,7 +988,9 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
           else batch.set(col.doc(id), fixes[id], {merge:true});
           writes++;
         });
-        if(!hasSettings || writes){ batch.set(col.doc('_settings'), settings, {merge:true}); writes++; }
+        // Always save a new plan version, even when nothing else changed, so an
+        // upgrade never runs twice (a re-run would clear ticks made since).
+        if(!hasSettings || writes || settings.planv !== planBefore){ batch.set(col.doc('_settings'), settings, {merge:true}); writes++; }
         if(writes){ batch.commit(); return; }
       }
       state.items = items;

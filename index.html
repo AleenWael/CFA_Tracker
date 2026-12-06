@@ -488,11 +488,11 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
       'Portfolio Risk and Return: Part I','Portfolio Risk and Return: Part II','Portfolio Management: An Overview',
       'Basics of Portfolio Planning and Construction','The Behavioral Biases of Individuals','Introduction to Risk Management']},
     {key:'cf',  code:'CF',  name:'Corporate Finance', weight:'6–9%', mid:7.5, color:'#9C7526', w:0.8, mods:[
-      'Organizational Forms, Issuer Features, and Ownership','Investors and Other Stakeholders',
-      'Corporate Governance: Conflicts, Mechanisms, Risks, Benefits','Working Capital and Liquidity',
+      'Organizational Forms, Corporate Issuer Features, and Ownership','Investors and Other Stakeholders',
+      'Corporate Governance: Conflicts, Mechanisms, Risks, and Benefits','Working Capital and Liquidity',
       'Capital Investments and Capital Allocation','Capital Structure','Business Models']},
     {key:'ai',  code:'AI',  name:'Alternative Investments', weight:'6–9%', mid:7.5, color:'#6273C4', w:0.75, mods:[
-      'Alternative Investment Features, Methods, Structures','Alternative Investment Performance and Returns',
+      'Alternative Investment Features, Methods, and Structures','Alternative Investment Performance and Returns',
       'Investments in Private Capital: Equity and Debt','Real Estate and Infrastructure','Natural Resources',
       'Hedge Funds','Introduction to Digital Assets']},
     {key:'ec',  code:'EC',  name:'Economics', weight:'6–9%', mid:7.5, color:'#7557B5', w:0.8, mods:[
@@ -500,9 +500,11 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
       'Introduction to Geopolitics','International Trade','Capital Flows and the FX Market','Exchange Rate Calculations']},
     {key:'et',  code:'ET',  name:'Ethics', weight:'10–15%', mid:12.5, color:'#95509F', w:1.2, mods:[
       'Ethics and Trust in the Investment Profession','Code of Ethics and Standards of Professional Conduct',
-      'Standard I: Professionalism','Standard II: Integrity of Capital Markets','Standard III: Duties to Clients',
-      'Standard IV: Duties to Employers','Standard V: Investment Analysis, Recommendations, and Actions',
-      'Standard VI: Conflicts of Interest','Standard VII: Responsibilities as Member or Candidate',
+      'Guidance for Standard I: Professionalism','Guidance for Standard II: Integrity of Capital Markets',
+      'Guidance for Standard III: Duties to Clients','Guidance for Standard IV: Duties to Employers',
+      'Guidance for Standard V: Investment Analysis, Recommendations, and Actions',
+      'Guidance for Standard VI: Conflicts of Interest',
+      'Guidance for Standard VII: Responsibilities as a CFA Institute Member or CFA Candidate',
       'Application of the Code and Standards: Level I']},
     {key:'qm',  code:'QM',  name:'Quantitative Methods', weight:'11–14%', mid:12.5, color:'#2F5FA8', w:1.1, mods:[
       'Returns of Financial Assets and Instruments','Types of Financial Returns','Benchmarking Returns',
@@ -837,7 +839,12 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
   //      component ticks reset like v7.
   //  v10: Portfolio Construction components follow Kaplan's module split;
   //       component ticks reset like v7.
-  var PLAN_VERSION = 10;
+  //  v11: Corporate Finance, Alternatives, Economics and Ethics follow Kaplan's
+  //       module split (reading names and components); renamed like v9, and
+  //       component ticks reset like v7.
+  var PLAN_VERSION = 11;
+  var KAPLAN_RESET_V11 = {cf: 1, ai: 1, ec: 1, et: 1};
+  var V11_RENAME = {"cf-1": ["Organizational Forms, Issuer Features, and Ownership", "Organizational Forms, Corporate Issuer Features, and Ownership"], "cf-3": ["Corporate Governance: Conflicts, Mechanisms, Risks, Benefits", "Corporate Governance: Conflicts, Mechanisms, Risks, and Benefits"], "ai-1": ["Alternative Investment Features, Methods, Structures", "Alternative Investment Features, Methods, and Structures"], "et-3": ["Standard I: Professionalism", "Guidance for Standard I: Professionalism"], "et-4": ["Standard II: Integrity of Capital Markets", "Guidance for Standard II: Integrity of Capital Markets"], "et-5": ["Standard III: Duties to Clients", "Guidance for Standard III: Duties to Clients"], "et-6": ["Standard IV: Duties to Employers", "Guidance for Standard IV: Duties to Employers"], "et-7": ["Standard V: Investment Analysis, Recommendations, and Actions", "Guidance for Standard V: Investment Analysis, Recommendations, and Actions"], "et-8": ["Standard VI: Conflicts of Interest", "Guidance for Standard VI: Conflicts of Interest"], "et-9": ["Standard VII: Responsibilities as Member or Candidate", "Guidance for Standard VII: Responsibilities as a CFA Institute Member or CFA Candidate"]};
   var KAPLAN_RESET_V10 = {pc: 1};
   var V9_RENAME = {"fi-6": ["Bond Valuation: Prices and Yields", "Fixed-Income Bond Valuation: Prices and Yields"], "fi-9": ["Term Structure: Spot, Par, and Forward Curves", "The Term Structure of Interest Rates: Spot, Par, and Forward Curves"], "fi-13": ["Curve-Based and Empirical Risk Measures", "Curve-Based and Empirical Fixed-Income Risk Measures"], "fi-18": ["Asset-Backed Security (ABS) Features", "Asset-Backed Security (ABS) Instrument and Market Features"], "fi-19": ["Mortgage-Backed Security (MBS) Features", "Mortgage-Backed Security (MBS) Instrument and Market Features"], "de-1": ["Derivative Instrument and Market Features", "Derivative Instrument and Derivative Market Features"], "de-2": ["Forward Commitment and Contingent Claim Features", "Forward Commitment and Contingent Claim Features and Instruments"], "de-3": ["Derivative Benefits, Risks, Issuer and Investor Uses", "Derivative Benefits, Risks, and Issuer and Investor Uses"], "de-4": ["Arbitrage, Replication, and the Cost of Carry", "Arbitrage, Replication, and the Cost of Carry in Pricing Derivatives"], "de-5": ["Pricing and Valuation of Forward Contracts", "Pricing and Valuation of Forward Contracts and for an Underlying with Varying Maturities"], "de-7": ["Pricing and Valuation of Interest Rate and Other Swaps", "Pricing and Valuation of Interest Rates and Other Swaps"], "de-9": ["Option Replication Using Put–Call Parity", "Option Replication Using Put-Call Parity"]};
   var KAPLAN_RESET_V9 = {fi: 1, de: 1};
@@ -851,6 +858,18 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
     function set(id, p){ Object.assign(items[id], p); patches[id] = Object.assign(patches[id] || {}, p); }
     Object.keys(items).forEach(function(id){
       var c = items[id];
+      if(from < 11){
+        var ren11 = V11_RENAME[c.topic === 'rv' ? (c.ref || RV_REF[c.num - 1]) : id];
+        if(ren11 && c.title === ren11[0]) set(id, {title: ren11[1]});
+        if(KAPLAN_RESET_V11[c.topic]){
+          if(c.study) set(id, {parts: allParts(id)});
+          else if(c.parts && Object.keys(c.parts).length){
+            var off11 = {};
+            Object.keys(c.parts).forEach(function(k){ off11[k] = false; });
+            set(id, {parts: off11});
+          }
+        }
+      }
       if(from < 10 && KAPLAN_RESET_V10[c.topic]){
         if(c.study) set(id, {parts: allParts(id)});
         else if(c.parts && Object.keys(c.parts).length){

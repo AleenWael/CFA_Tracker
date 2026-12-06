@@ -1,9 +1,8 @@
 // Component (sub-topic) breakdown of every learning module, keyed by module id.
 // Each component is ticked off, with its quiz score, as it is studied.
-// FSA, Equities, Fixed Income, Derivatives and Portfolio Construction follow
-// Kaplan Schweser's module split (Readings 27–79 and 87–92),
-// so each component has its own Kaplan module quiz; the other topics are
-// best-guess section lists until they are matched to Kaplan too.
+// Every topic except Quantitative Methods follows Kaplan Schweser's module
+// split (Readings 12–102), so each component has its own Kaplan module quiz;
+// Quant (already finished) keeps best-guess section lists.
 // Ticks and quiz scores are stored by position: when a list changes, the
 // tracker's plan version must reset that module's ticks (see migrate()).
 window.CFA_COMPONENTS = {
@@ -42,14 +41,14 @@ window.CFA_COMPONENTS = {
   'fsa-11': ['37.1 Introduction to Financial Ratios','37.2 Financial Ratios, Part 1','37.3 Financial Ratios, Part 2','37.4 DuPont Analysis','37.5 Industry-Specific Financial Ratios'],
   'fsa-12': ['38.1 Financial Statement Modeling'],
 
-  // ---------- Corporate Finance ----------
-  'cf-1': ['Business structures and features','Public vs private companies','Equity vs debt claims','Listing and ownership structure'],
-  'cf-2': ['Shareholder vs stakeholder theory','Stakeholder groups and their interests','ESG factors in investor analysis','Principal–agent relationships'],
-  'cf-3': ['Principal–agent conflicts','Governance mechanisms: board, committees, voting','Risks of poor governance','Benefits of effective governance','ESG considerations'],
-  'cf-4': ['Working capital approaches','Primary and secondary sources of liquidity','Drags and pulls on liquidity','Liquidity measures and cash conversion cycle','Short-term funding choices','Cost of trade credit'],
-  'cf-5': ['Types of capital investments','Capital allocation process','NPV and IRR','Return on invested capital','Capital allocation pitfalls','Real options'],
-  'cf-6': ['Factors affecting capital structure','Modigliani–Miller propositions','Cost of financial distress and optimal structure','Pecking order and agency costs','Stakeholder interests and target structure','Weighted average cost of capital'],
-  'cf-7': ['Business model features','Pricing models','Business model types','Value chain and competitive position'],
+  // ---------- Corporate Finance (Kaplan Readings 20–26) ----------
+  'cf-1': ['20.1 Features of Corporate Issuers'],
+  'cf-2': ['21.1 Stakeholders and ESG Factors'],
+  'cf-3': ['22.1 Corporate Governance'],
+  'cf-4': ['23.1 Liquidity Measures and Management'],
+  'cf-5': ['24.1 Capital Investments and Project Measures','24.2 Capital Allocation Principles and Real Options'],
+  'cf-6': ['25.1 Weighted-Average Cost of Capital','25.2 Capital Structure Theories'],
+  'cf-7': ['26.1 Business Model Features and Types'],
 
   // ---------- Equities (Kaplan Readings 39–50) ----------
   'eq-1': ['39.1 Public and Private Equity Investments'],
@@ -86,24 +85,24 @@ window.CFA_COMPONENTS = {
   'fi-18': ['68.1 Asset-Backed Security (ABS) Instrument and Market Features'],
   'fi-19': ['69.1 Mortgage-Backed Security (MBS) Instrument and Market Features'],
 
-  // ---------- Alternative Investments ----------
-  'ai-1': ['Characteristics of alternative investments','Direct, co-investing and fund investing','Partnership structures (GP/LP)','Fees: management, incentive, hurdle, high-water mark, clawback'],
-  'ai-2': ['Performance appraisal challenges','Return calculations and fee waterfalls','IRR and multiple of invested capital','Custom fee arrangements'],
-  'ai-3': ['Private equity strategies: LBO, VC, growth','Private equity exit routes','Private debt: direct lending, mezzanine, distressed','Risk, return and diversification'],
-  'ai-4': ['Forms of real estate investment','Real estate valuation approaches','REITs','Infrastructure investment types','Risk and return'],
-  'ai-5': ['Commodities and futures returns (roll yield, collateral)','Contango and backwardation','Farmland and timberland','Risk, return and diversification'],
-  'ai-6': ['Hedge fund strategies','Fee structures','Funds of funds','Due diligence and risks'],
-  'ai-7': ['Distributed ledger technology and blockchain','Cryptocurrencies and tokens','Permissioned vs permissionless networks','Investment forms and risks'],
+  // ---------- Alternative Investments (Kaplan Readings 80–86) ----------
+  'ai-1': ['80.1 Alternative Investment Structures'],
+  'ai-2': ['81.1 Performance Appraisal and Return Calculations'],
+  'ai-3': ['82.1 Private Capital'],
+  'ai-4': ['83.1 Real Estate','83.2 Infrastructure'],
+  'ai-5': ['84.1 Farmland, Timberland, and Commodities'],
+  'ai-6': ['85.1 Hedge Funds'],
+  'ai-7': ['86.1 Distributed Ledger Technology','86.2 Digital Asset Characteristics'],
 
-  // ---------- Economics ----------
-  'ec-1': ['Breakeven and shutdown points','Economies and diseconomies of scale','Perfect competition','Monopolistic competition','Oligopoly','Monopoly','Concentration measures (N-firm, HHI)'],
-  'ec-2': ['Phases of the business cycle','Credit cycles','Leading, coincident and lagging indicators','Inventory and employment fluctuations','Inflation and unemployment'],
-  'ec-3': ['Roles and objectives of fiscal policy','Fiscal tools: spending and taxes','Deficits and national debt','Fiscal multiplier','Implementation challenges and lags'],
-  'ec-4': ['Roles of central banks and money creation','Monetary transmission mechanism','Inflation targeting','Limits of monetary policy and QE','Interaction of monetary and fiscal policy'],
-  'ec-5': ['Cooperation vs non-cooperation','Globalization vs nationalism','Types of geopolitical risk','Tools of geopolitics','Impact on investments'],
-  'ec-6': ['Benefits and costs of trade','Absolute and comparative advantage','Trade restrictions: tariffs, quotas, subsidies','Trade blocs and common markets','International organizations: IMF, WTO, World Bank'],
-  'ec-7': ['Capital restrictions','FX market participants','Exchange rate regimes','Exchange rates and the trade balance'],
-  'ec-8': ['Spot quotes: direct vs indirect','Cross rates','Forward rates and covered interest parity','Forward points and premium/discount','Percentage changes in currency values'],
+  // ---------- Economics (Kaplan Readings 12–19) ----------
+  'ec-1': ['12.1 Breakeven, Shutdown, and Scale','12.2 Characteristics of Market Structures','12.3 Identifying Market Structures'],
+  'ec-2': ['13.1 Business Cycles'],
+  'ec-3': ['14.1 Fiscal Policy Objectives','14.2 Fiscal Policy Tools and Implementation'],
+  'ec-4': ['15.1 Central Bank Objectives and Tools','15.2 Monetary Policy Effects and Limitations'],
+  'ec-5': ['16.1 Geopolitics'],
+  'ec-6': ['17.1 International Trade'],
+  'ec-7': ['18.1 The Foreign Exchange Market','18.2 Managing Exchange Rates'],
+  'ec-8': ['19.1 Foreign Exchange Rates'],
 
   // ---------- Derivatives (Kaplan Readings 70–79) ----------
   'de-1': ['70.1 Derivatives Markets'],
@@ -117,15 +116,15 @@ window.CFA_COMPONENTS = {
   'de-9': ['78.1 Put-Call Parity'],
   'de-10': ['79.1 Binomial Model for Option Values'],
 
-  // ---------- Ethics ----------
-  'et-1': ['Ethics and ethical decision-making','Professions and professionalism','Trust in the investment industry','Ethical vs legal standards','Challenges to ethical behavior'],
-  'et-2': ['CFA Institute Professional Conduct Program','Code of Ethics','Standards of Professional Conduct overview','Sanctions and disciplinary process'],
-  'et-3': ['I(A) Knowledge of the Law','I(B) Independence and Objectivity','I(C) Misrepresentation','I(D) Misconduct','I(E) Competence'],
-  'et-4': ['II(A) Material Nonpublic Information','II(B) Market Manipulation'],
-  'et-5': ['III(A) Loyalty, Prudence and Care','III(B) Fair Dealing','III(C) Suitability','III(D) Performance Presentation','III(E) Preservation of Confidentiality'],
-  'et-6': ['IV(A) Loyalty','IV(B) Additional Compensation Arrangements','IV(C) Responsibilities of Supervisors'],
-  'et-7': ['V(A) Diligence and Reasonable Basis','V(B) Communication with Clients','V(C) Record Retention'],
-  'et-8': ['VI(A) Disclosure of Conflicts','VI(B) Priority of Transactions','VI(C) Referral Fees'],
-  'et-9': ['VII(A) Conduct as Participants in CFA Programs','VII(B) Reference to CFA Institute and the Designation'],
-  'et-10': ['Case studies: applying the Code and Standards','Identifying violations','Recommended procedures for compliance','Vignette question practice']
+  // ---------- Ethics (Kaplan Readings 93–102) ----------
+  'et-1': ['93.1 Ethics and Trust'],
+  'et-2': ['94.1 Code and Standards'],
+  'et-3': ['95.1 Guidance for Standards I(A), I(B), I(C), I(D), and I(E)'],
+  'et-4': ['96.1 Guidance for Standards II(A) and II(B)'],
+  'et-5': ['97.1 Guidance for Standards III(A), III(B), III(C), III(D), and III(E)'],
+  'et-6': ['98.1 Guidance for Standards IV(A), IV(B), and IV(C)'],
+  'et-7': ['99.1 Guidance for Standards V(A), V(B), and V(C)'],
+  'et-8': ['100.1 Guidance for Standards VI(A), VI(B), and VI(C)'],
+  'et-9': ['101.1 Guidance for Standards VII(A) and VII(B)'],
+  'et-10': ['102.1 Ethics Application']
 };

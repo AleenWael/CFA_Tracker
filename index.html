@@ -519,10 +519,17 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
       'Mock exam 3: full, timed','Mock 3 debrief, Ethics re-read, light review and taper']}
   ];
   var HEAVY = {'qm-4':1.2, 'fsa-4':1.4, 'fsa-5':1.4, 'fsa-9':1.3, 'fi-9':1.3, 'fi-11':1.3, 'eq-6':1.2, 'et-2':1.3, 'et-10':1.3};
-  var DEFAULT_SETTINGS = {exam:'2027-02-22', buffer:52, tt:{}};
+  // Ethics readings are planned by Kaplan's length rather than exam weight:
+  // each is one short Kaplan module, Standards I and III (five standards each)
+  // and the application reading are the longest. Their revision entries keep
+  // the topic weight, since Ethics practice is where its 10–15% is earned.
+  var STUDY_W = {'et-1':0.5, 'et-2':0.6, 'et-3':1.0, 'et-4':0.6, 'et-5':1.0,
+    'et-6':0.6, 'et-7':0.7, 'et-8':0.6, 'et-9':0.5, 'et-10':0.9};
+  var DEFAULT_SETTINGS = {exam:'2027-02-28', buffer:58, tt:{}};
   var GOOD = 70, OK = 60;
+  var CONTENT_END = '2027-01-01';   // content finishes the day before
 
-  // Content runs from today to 31 Dec (exam − 52 review days). The mocks and
+  // Content runs from today to 31 Dec (exam − 58 review days). The mocks and
   // their debriefs have fixed days; the revision entries fill the other days
   // from 1 Jan up to 10 days before the exam.
   var FIXED_DATES = {'rev-1':'2027-01-23', 'rev-2':'2027-01-24', 'rev-3':'2027-02-06',
@@ -546,8 +553,9 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
   });
 
   // Rough study time, used for the "back on track" estimates (same numbers as
-  // the daily email): about 250 hours for all content, split by module weight.
-  var CONTENT_HOURS = 250;
+  // the daily email): about 238 hours for all content, split by module weight
+  // (250 before Ethics was sized by Kaplan's length, which saved about 12 h).
+  var CONTENT_HOURS = 238;
 
   var topicByKey = {};
   TOPICS.forEach(function(t){ topicByKey[t.key] = t; });
@@ -592,6 +600,7 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
   }
   function weightOf(key, n){
     if(key === 'rv'){ var ref = RV_REF[n - 1] || ''; var rt = topicByKey[ref.split('-')[0]]; return rt ? (HEAVY[ref] || 1) * rt.w : 1; }
+    if(STUDY_W[key + '-' + n] != null) return STUDY_W[key + '-' + n];
     var t = topicByKey[key];
     return t ? (HEAVY[key + '-' + n] || 1) * t.w : 1;
   }
@@ -842,7 +851,11 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
   //  v11: Corporate Finance, Alternatives, Economics and Ethics follow Kaplan's
   //       module split (reading names and components); renamed like v9, and
   //       component ticks reset like v7.
-  var PLAN_VERSION = 11;
+  //  v12: Ethics readings are sized by Kaplan's length (STUDY_W). The exam is
+  //       on 28 Feb, so the review period grows to keep content ending on
+  //       31 Dec, and every unstudied module is re-planned from today to
+  //       31 Dec. Revision and mock dates don't move.
+  var PLAN_VERSION = 12;
   var KAPLAN_RESET_V11 = {cf: 1, ai: 1, ec: 1, et: 1};
   var V11_RENAME = {"cf-1": ["Organizational Forms, Issuer Features, and Ownership", "Organizational Forms, Corporate Issuer Features, and Ownership"], "cf-3": ["Corporate Governance: Conflicts, Mechanisms, Risks, Benefits", "Corporate Governance: Conflicts, Mechanisms, Risks, and Benefits"], "ai-1": ["Alternative Investment Features, Methods, Structures", "Alternative Investment Features, Methods, and Structures"], "et-3": ["Standard I: Professionalism", "Guidance for Standard I: Professionalism"], "et-4": ["Standard II: Integrity of Capital Markets", "Guidance for Standard II: Integrity of Capital Markets"], "et-5": ["Standard III: Duties to Clients", "Guidance for Standard III: Duties to Clients"], "et-6": ["Standard IV: Duties to Employers", "Guidance for Standard IV: Duties to Employers"], "et-7": ["Standard V: Investment Analysis, Recommendations, and Actions", "Guidance for Standard V: Investment Analysis, Recommendations, and Actions"], "et-8": ["Standard VI: Conflicts of Interest", "Guidance for Standard VI: Conflicts of Interest"], "et-9": ["Standard VII: Responsibilities as Member or Candidate", "Guidance for Standard VII: Responsibilities as a CFA Institute Member or CFA Candidate"]};
   var KAPLAN_RESET_V10 = {pc: 1};
@@ -939,6 +952,14 @@ details.ncomps > summary{cursor:pointer;font-size:12.5px;color:var(--muted);}
         .sort(function(a, b){ return a.order - b.order; });
       var dates = plan(list, settings, todayISO());
       Object.keys(dates).forEach(function(id){ if(items[id].date !== dates[id]) set(id, {date: dates[id]}); });
+    }
+    if(from < 12){
+      if(settings.exam) settings.buffer = Math.max(0, daysBetween(CONTENT_END, settings.exam));
+      var left12 = Object.keys(items).filter(function(id){ return items[id] && !isRev(items[id]) && !items[id].study; })
+        .map(function(id){ return Object.assign({id: id}, items[id]); })
+        .sort(function(a, b){ return a.order - b.order; });
+      var d12 = left12.length ? plan(left12, settings, todayISO()) : {};
+      Object.keys(d12).forEach(function(id){ if(items[id].date !== d12[id]) set(id, {date: d12[id]}); });
     }
     settings.planv = PLAN_VERSION;
     return patches;

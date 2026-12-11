@@ -20,7 +20,7 @@ Live site: https://aleenwael.github.io/CFA_Tracker/
 3. **The total time to get back on track.**
 4. Practice questions still to do, recall checks and what's coming up.
 
-Times are rough: about 250 hours for all the content, split by module weight (80% across components, 20% for practice questions). A revision entry is 20% of its module's time plus 20 minutes per practice set.
+Times are rough: about 240 hours for all the content, split by module weight (Ethics readings by Kaplan's length) (80% across components, 20% for practice questions). A revision entry is 20% of its module's time plus 20 minutes per practice set.
 
 It sends through [Resend](https://resend.com), an email-sending service, so it never needs access to your own mailbox. On Resend's free plan it can only send to the address you signed up with, which is all this needs.
 

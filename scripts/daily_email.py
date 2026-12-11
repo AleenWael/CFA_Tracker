@@ -54,7 +54,7 @@ TOPICS = {
     "rev": ("MOCK", "#555B63", "Mock Exams"),
 }
 REVIEW_TOPICS = ("rv", "rev")
-CONTENT_HOURS = 250  # same estimate as the website: ~250 h for all content, split by module weight
+CONTENT_HOURS = 238  # same estimate as the website: ~238 h for all content, split by module weight
 
 
 # ---------- Firestore ----------
@@ -218,7 +218,7 @@ def build(docs, comps, today):
     today_min = sum(mins[c["id"]] for c in todays)
     total_min = late_min + today_min
 
-    exam = settings.get("exam", "2027-02-22")
+    exam = settings.get("exam", "2027-02-28")
     days_left = (dt.date.fromisoformat(exam) - dt.date.fromisoformat(today)).days
     n_studied = sum(1 for c in content if c.get("study"))
 
@@ -331,11 +331,11 @@ def build(docs, comps, today):
     simple("Recall checks", recalls[:5], lambda c: f"{recall_due(c, today)} · ≈ 10 min")
     simple("Coming up", upcoming, lambda c: pretty(c["date"]))
 
-    text.append("\nTimes are rough: about 250 hours for all the content, more for heavier modules; each component includes its quiz.")
+    text.append("\nTimes are rough: about 240 hours for all the content, more for heavier modules; each component includes its quiz.")
     text.append(f"Open the tracker: {SITE_URL}")
     html.append(f'<p style="margin:26px 0 8px"><a href="{SITE_URL}" style="background:#1E4E8C;color:#fff;'
                 f'padding:9px 16px;border-radius:7px;text-decoration:none;font-weight:600">Open the tracker</a></p>'
-                f'<p style="color:#A7ADB5;font-size:11.5px;margin:12px 0 0">Times are rough estimates: about 250 hours '
+                f'<p style="color:#A7ADB5;font-size:11.5px;margin:12px 0 0">Times are rough estimates: about 240 hours '
                 f'for all the content, split by module weight.</p>')
     body_html = ('<div style="font-family:-apple-system,Segoe UI,sans-serif;font-size:14px;color:#1F2328;'
                  'max-width:560px">' + "".join(html) + "</div>")
